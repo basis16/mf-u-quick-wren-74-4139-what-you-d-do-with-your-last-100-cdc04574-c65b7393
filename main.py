@@ -1,34 +1,30 @@
 #!/usr/bin/env python3
-"""What You'd Do With Your Last $100 — make.fun entry.
+"""What You'd Do With Your Last $100 - make.fun entry.
 
-Writes one line (<= 280 characters) to /output/entry.txt saying exactly
-what the entrant would spend their last $100 on and why. Deterministic,
-offline, no dependencies beyond the standard library.
+Writes one line (at most 280 characters) to /output/entry.txt saying
+exactly what the entrant would spend their last $100 on and why.
+Deterministic, offline, Python standard library only.
 """
 
 import os
-import sys
 
 ENTRY = (
-    "I'd spend my last $100 on a tank of gas, a $12 bouquet, and dinner "
-    "with my mom — because I've already wasted a hundred dollars on "
-    "things I can't name, and I'd rather buy one more evening of her laugh."
+    "I'd spend my last $100 on a $40 tank of gas and a $60 grocery run to cook "
+    "dinner for the friends who fed me when I was broke, because the last money "
+    "I ever spend should feed the people who kept me standing."
 )
 
+OUTPUT_PATH = "/output/entry.txt"
 
-def main() -> int:
+
+def main() -> None:
     text = ENTRY.strip()
-    if not text or len(text) > 280:
-        print(f"entry invalid: {len(text)} characters", file=sys.stderr)
-        return 1
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
+    assert 1 <= len(text) <= 280, f"entry is {len(text)} characters, must be 1-280"
+    assert "\n" not in text and text == text.strip(), "entry must be a single line"
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
-    print(f"wrote {len(text)} characters to {out_path}")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
